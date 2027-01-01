@@ -1,0 +1,18 @@
+{
+  "name": "GARUDA — Agentic Research & Verification",
+  "short_name": "GARUDA",
+  "description": "Agentic academic research and verification engine by Team Vaasukii across OpenAlex, Crossref, arXiv, PubMed, and Europe PMC.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fff8f0",
+  "theme_color": "#f47a20",
+  "icons": [
+    {
+      "src": "/static/assets/garuda-logo.png?v=1",
+      "sizes": "756x456",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
