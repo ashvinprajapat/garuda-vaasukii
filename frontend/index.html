@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GARUDA — From Information Discovery to Verified Intelligence</title>
+  <meta name="description" content="GARUDA is an agentic AI research and verification system across OpenAlex, Crossref, arXiv, PubMed, and Europe PMC." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="/static/assets/garuda-logo.png?v=1" />
+  <link rel="stylesheet" href="/static/styles.css?v=10" />
+</head>
+<body class="theme-light">
+  <!-- ==================== PRESERVED FULL-SCREEN INTRO VIDEO ==================== -->
+  <div id="introCurtain" class="intro-curtain hidden" role="dialog" aria-label="GARUDA opening animation">
+    <video
+      id="introVideo"
+      class="intro-video"
+      muted
+      playsinline
+      preload="none"
+      data-src="/static/assets/garuda-intro.mp4?v=2"
+      aria-hidden="true"
+    ></video>
+    <div class="intro-scrim" aria-hidden="true"></div>
+    <button type="button" id="skipIntroBtn" class="intro-skip">
+      <span>Skip Intro</span>
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </button>
+    <div class="intro-brand">
+      <div class="intro-hairline"></div>
+      <span class="intro-eyebrow">TEAM VAASUKII &middot; GENISYS '27</span>
+      <div class="intro-wordmark">
+        <img class="intro-wing" src="/static/assets/garuda-logo.png?v=1" alt="" />
+        <span>GARUDA</span>
+      </div>
+      <div class="intro-tagline">From Information Discovery to Verified Intelligence</div>
+      <div class="intro-hairline"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOP NAVIGATION BAR (IMAGE #3) ==================== -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#home" class="brand" id="brandHome" aria-label="GARUDA Home">
+        <img class="brand-wing" src="/static/assets/garuda-logo.png?v=1" alt="" />
+        <strong>GARUDA</strong>
+      </a>
+
+      <nav class="nav-pills" id="navLinks" aria-label="Primary navigation">
+        <button type="button" class="nav-pill active" data-view="home">Home</button>
+        <button type="button" class="nav-pill" data-view="research">Research</button>
+        <button type="button" class="nav-pill" data-view="history">History</button>
+        <button type="button" class="nav-pill" data-view="saved">Saved Reports</button>
+      </nav>
+
+      <div class="topbar-right">
+        <button type="button" class="status-chip" id="modePill" title="Inspect active LLM & academic database status">
+          <span class="status-dot" id="modeDot"></span>
+          <span id="modeLabel">Checking…</span>
+        </button>
+        <button type="button" class="icon-circle" id="themeToggleBtn" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <svg id="themeIconSun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="themeIconMoon" class="hidden" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="icon-circle mobile-only" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu hidden" id="mobileMenu">
+      <button type="button" class="mobile-link" data-view="home">Home</button>
+      <button type="button" class="mobile-link" data-view="research">Research</button>
+      <button type="button" class="mobile-link" data-view="history">History</button>
+      <button type="button" class="mobile-link" data-view="saved">Saved Reports</button>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: HOME PAGE (PANEL 1 OF IMAGE #3) ==================== -->
+  <main id="view-home" class="view-section">
+    <section class="hero-band">
+      <div class="hero-bg-art" aria-hidden="true">
+        <img src="/static/assets/garuda-hero-soaring.jpg?v=4" alt="" />
+        <div class="hero-fade-left"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            Meet <span class="accent">GARUDA.</span><br />
+            An AI Research Agent<br />
+            That Doesn&rsquo;t Just Search.<br />
+            It Investigates.
+          </h1>
+          <p class="hero-sub">Ask a question and get a verified, evidence-backed research report.</p>
+
+          <form class="hero-search-form" id="heroSearchForm">
+            <div class="search-pill-box">
+              <svg class="s-ico" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input
+                type="text"
+                id="heroQueryInput"
+                placeholder="Ask your research question..."
+                autocomplete="off"
+                minlength="2"
+                maxlength="600"
+                required
+              />
+              <button type="submit" class="btn-orange-research" id="heroSubmitBtn">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                <span>Research</span>
+              </button>
+            </div>
+            <div class="hero-meta-row">
+              <div class="examples-row">
+                <span class="ex-label">Try these examples:</span>
+                <button type="button" class="example-chip" data-query="How does social media usage relate to academic performance among university students?">Social media &amp; GPA</button>
+                <button type="button" class="example-chip" data-query="Compare solid-state batteries versus lithium-ion batteries for electric vehicles">Solid-state vs Li-ion</button>
+                <button type="button" class="example-chip" data-query="Does coffee consumption reduce cardiovascular mortality risk?">Coffee &amp; heart health</button>
+              </div>
+              <div class="hero-opts">
+                <label class="opt-inline">
+                  <span>Depth</span>
+                  <select id="heroMaxSources">
+                    <option value="5">5 sources</option>
+                    <option value="8" selected>8 sources</option>
+                    <option value="10">10 sources</option>
+                  </select>
+                </label>
+                <label class="opt-toggle" title="Use configured free LLM provider when available">
+                  <input type="checkbox" id="heroUseLlm" checked />
+                  <span class="mini-switch"></span>
+                  <span>AI</span>
+                </label>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom 5-item Feature Strip (exact match to bottom of image #3) -->
+    <section class="feature-strip">
+      <div class="container strip-grid">
+        <div class="strip-item">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <strong>Smart Research</strong>
+        </div>
+        <div class="strip-item">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <strong>Verified Evidence</strong>
+        </div>
+        <div class="strip-item">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.6 10.2 6.8 7.6M14.4 10.2l2.8-2.6M9.6 13.8l-2.8 2.6M14.4 13.8l2.8 2.6"/></svg>
+          <strong>Multi-Source Discovery</strong>
+        </div>
+        <div class="strip-item">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18M7 16v-5M12 16V8M17 16v-9"/></svg>
+          <strong>Interactive Insights</strong>
+        </div>
+        <div class="strip-item brand-end">
+          <img class="garuda-mark strip-mark" src="/static/assets/garuda-logo.png?v=1" alt="" />
+          <span><strong>GARUDA</strong> &mdash; Your AI Research Partner</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT GARUDA (BOTTOM OF HOME PAGE) ==================== -->
+    <section class="home-about" id="homeAboutSection" aria-labelledby="homeAboutTitle">
+      <div class="container">
+
+        <!-- 1. Intro & Editorial Illustration -->
+        <div class="about-hero-split reveal">
+          <div class="about-intro-copy">
+            <span class="about-pill">Team Vaasukii &middot; GENISYS &rsquo;27 &middot; PS05</span>
+            <h2 id="homeAboutTitle">Why <span class="accent">GARUDA</span> doesn&rsquo;t stop at search</h2>
+            <p class="about-lead">
+              Regular search gives you ten blue links. Generic chatbots guess answers without proof.
+              <strong>GARUDA</strong> investigates like a researcher: it queries five official scholarly databases,
+              merges duplicate papers, checks every claim against verbatim passages, looks for counter-evidence,
+              and writes a cited report you can verify yourself.
+            </p>
+            <div class="about-mini-points">
+              <div class="amp-item"><span class="amp-dot"></span>Demo website &mdash; try live academic research instantly</div>
+              <div class="amp-item"><span class="amp-dot"></span>Zero fabricated citations or fake records</div>
+              <div class="amp-item"><span class="amp-dot"></span>Wikipedia &amp; random forums excluded from evidence</div>
+            </div>
+            <div class="about-cta-row">
+              <button type="button" class="btn-orange-research sm" id="aboutStartResearchBtn">Ask a Question &uarr;</button>
+              <button type="button" class="btn-outline-sm" id="aboutReplayBtn">Replay Intro Film</button>
+            </div>
+          </div>
+
+          <figure class="about-visual-frame">
+            <img
+              src="/static/assets/garuda-about-workflow.jpg?v=1"
+              alt="Academic papers inspected through a magnifying lens into a verified evidence shield with soaring wing"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+
+        <!-- 2. Simple 4-Step Theory -->
+        <div class="about-subhead reveal">
+          <span class="kicker">How It Works</span>
+          <h3>Four simple stages from question to cited report</h3>
+        </div>
+        <div class="theory-4grid">
+          <article class="theory-step reveal" style="--d:0ms">
+            <span class="step-num">01</span>
+            <h4>Plan &amp; Route</h4>
+            <p>Reads your question, detects the subject area, and chooses the most relevant academic databases &mdash; plus counter-evidence queries.</p>
+          </article>
+          <article class="theory-step reveal" style="--d:70ms">
+            <span class="step-num">02</span>
+            <h4>Discover &amp; Deduplicate</h4>
+            <p>Searches scholarly APIs in parallel and merges identical papers using DOI, PMID, arXiv ID, OpenAlex ID, and title matching.</p>
+          </article>
+          <article class="theory-step reveal" style="--d:140ms">
+            <span class="step-num">03</span>
+            <h4>Extract &amp; Verify</h4>
+            <p>Checks each claim against real extracted passages and labels it <em>Supported</em>, <em>Partially Supported</em>, <em>Conflicting</em>, <em>Unsupported</em>, or <em>Insufficient</em>.</p>
+          </article>
+          <article class="theory-step reveal" style="--d:210ms">
+            <span class="step-num">04</span>
+            <h4>Synthesize &amp; Cite</h4>
+            <p>Compiles a structured report with clickable <code>[S#]</code> citations, study comparisons, contradictions, limitations, and PDF export.</p>
+          </article>
+        </div>
+
+        <!-- 3. Website & AI Engine Logos -->
+        <div class="logos-section reveal">
+          <div class="logos-group">
+            <div class="logos-group-head">
+              <span class="kicker">Official Academic Sources</span>
+              <span class="logos-sub">Every citation links back to the original scholarly record</span>
+            </div>
+            <div class="logo-grid academic-logos">
+              <a class="logo-tile" href="https://openalex.org" target="_blank" rel="noopener noreferrer" style="--d:0ms">
+                <span class="logo-mark mark-openalex" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" width="22" height="22" fill="none"><circle cx="14" cy="14" r="10" stroke="currentColor" stroke-width="2.4"/><circle cx="14" cy="14" r="4" fill="currentColor"/><path d="M14 4v4M14 20v4M4 14h4M20 14h4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+                </span>
+                <span class="logo-text"><strong>OpenAlex</strong><small>Scholarly works &amp; DOIs</small></span>
+              </a>
+
+              <a class="logo-tile" href="https://www.crossref.org" target="_blank" rel="noopener noreferrer" style="--d:50ms">
+                <span class="logo-mark mark-crossref" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" width="22" height="22" fill="none"><path d="M6 10l8-5 8 5v8l-8 5-8-5v-8z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M6 10l8 5 8-5M14 15v8" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="logo-text"><strong>Crossref</strong><small>DOI metadata &amp; venues</small></span>
+              </a>
+
+              <a class="logo-tile" href="https://arxiv.org" target="_blank" rel="noopener noreferrer" style="--d:100ms">
+                <span class="logo-mark mark-arxiv" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" width="22" height="22" fill="none"><path d="M7 6l14 16M21 6L7 22" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="14" r="2.6" fill="#fff"/></svg>
+                </span>
+                <span class="logo-text"><strong>arXiv</strong><small>Scientific preprints</small></span>
+              </a>
+
+              <a class="logo-tile" href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" rel="noopener noreferrer" style="--d:150ms">
+                <span class="logo-mark mark-pubmed" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" width="22" height="22" fill="none"><path d="M14 4v20M4 14h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="14" r="10" stroke="currentColor" stroke-width="2"/></svg>
+                </span>
+                <span class="logo-text"><strong>PubMed</strong><small>Biomedical literature</small></span>
+              </a>
+
+              <a class="logo-tile" href="https://europepmc.org" target="_blank" rel="noopener noreferrer" style="--d:200ms">
+                <span class="logo-mark mark-epmc" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" width="22" height="22" fill="none"><path d="M6 19c4-1 5-9 10-10 3-.6 5 1 6 3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="8" cy="10" r="2.5" fill="currentColor"/><circle cx="19" cy="18" r="2.5" fill="currentColor"/><path d="M6 22h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                </span>
+                <span class="logo-text"><strong>Europe PMC</strong><small>Open-access full text</small></span>
+              </a>
+            </div>
+          </div>
+
+          <div class="logos-group ai-group">
+            <div class="logos-group-head">
+              <span class="kicker">Multi-Model AI Reasoning</span>
+              <span class="logos-sub">Stage-aware routing with automatic fallback &mdash; keys stay server-side</span>
+            </div>
+            <div class="logo-grid ai-logos">
+              <a class="logo-tile" href="https://groq.com" target="_blank" rel="noopener noreferrer">
+                <span class="logo-mark mark-groq" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" width="22" height="22" fill="none"><path d="M15.5 4L7 15.5h6L12 24l9-12h-6l.5-8z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="logo-text"><strong>Groq</strong><small>Fast structured checks</small></span>
+              </a>
+
+              <a class="logo-tile" href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer">
+                <span class="logo-mark mark-gemini" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" width="22" height="22" fill="none"><path d="M14 3c1.6 6.2 4.8 9.4 11 11-6.2 1.6-9.4 4.8-11 11-1.6-6.2-4.8-9.4-11-11 6.2-1.6 9.4-4.8 11-11z" fill="currentColor"/></svg>
+                </span>
+                <span class="logo-text"><strong>Gemini</strong><small>Report synthesis &amp; backup</small></span>
+              </a>
+
+              <a class="logo-tile" href="https://openrouter.ai" target="_blank" rel="noopener noreferrer">
+                <span class="logo-mark mark-openrouter" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" width="22" height="22" fill="none"><circle cx="7" cy="14" r="3" fill="currentColor"/><circle cx="21" cy="8" r="3" fill="currentColor"/><circle cx="21" cy="20" r="3" fill="currentColor"/><path d="M10 13l8-4M10 15l8 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                </span>
+                <span class="logo-text"><strong>OpenRouter</strong><small>Free-tier safety net</small></span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Key Features & Future Upgrades -->
+        <div class="about-subhead reveal">
+          <span class="kicker">Capabilities</span>
+          <h3>Key features built into this demo</h3>
+        </div>
+        <div class="features-6grid">
+          <article class="feat-card reveal" style="--d:0ms">
+            <span class="feat-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <div>
+              <h4>Parallel Academic Search</h4>
+              <p>Routes each question to the most relevant scholarly databases and runs live API queries in parallel.</p>
+            </div>
+          </article>
+          <article class="feat-card reveal" style="--d:50ms">
+            <span class="feat-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+            </span>
+            <div>
+              <h4>Smart Deduplication</h4>
+              <p>Merges duplicate papers across databases using DOI, PMID, arXiv ID, OpenAlex ID, and title matching.</p>
+            </div>
+          </article>
+          <article class="feat-card reveal" style="--d:100ms">
+            <span class="feat-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <div>
+              <h4>Claim-Level Verification</h4>
+              <p>Links findings to exact passages with transparent labels from <em>Supported</em> to <em>Insufficient Evidence</em>.</p>
+            </div>
+          </article>
+          <article class="feat-card reveal" style="--d:150ms">
+            <span class="feat-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </span>
+            <div>
+              <h4>Counter-Evidence &amp; Conflicts</h4>
+              <p>Actively searches opposing studies and separates true disagreements from cohort or timeframe differences.</p>
+            </div>
+          </article>
+          <article class="feat-card reveal" style="--d:200ms">
+            <span class="feat-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>
+            </span>
+            <div>
+              <h4>Source Comparison Matrix</h4>
+              <p>Compares selected papers side by side across objective, sample, methodology, findings, and limitations.</p>
+            </div>
+          </article>
+          <article class="feat-card reveal" style="--d:250ms">
+            <span class="feat-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </span>
+            <div>
+              <h4>PDF, APA &amp; Bookmarking</h4>
+              <p>One-click PDF print layout, Markdown export, APA citations, local search history, and saved reports.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="roadmap-panel reveal">
+          <div class="about-subhead" style="margin-bottom:14px;">
+            <span class="kicker">Future Upgrades</span>
+            <h3>What we plan to build next for the full website</h3>
+          </div>
+          <div class="roadmap-4grid">
+            <div class="road-item">
+              <span class="road-tag">Planned</span>
+              <h4>Interactive Knowledge Graph</h4>
+              <p>Visual network linking citations, authors, supporting evidence, and conflicting claims across papers.</p>
+            </div>
+            <div class="road-item">
+              <span class="road-tag">Planned</span>
+              <h4>Deep Multi-PDF Parsing</h4>
+              <p>Full-text extraction for tables, charts, formulas, and supplementary appendices from open-access PDFs.</p>
+            </div>
+            <div class="road-item">
+              <span class="road-tag">Planned</span>
+              <h4>Collaborative Workspaces</h4>
+              <p>Shared team folders, paper annotations, versioned briefs, and live review comments for research groups.</p>
+            </div>
+            <div class="road-item">
+              <span class="road-tag">Planned</span>
+              <h4>Multilingual &amp; Live Alerts</h4>
+              <p>Non-English journal discovery, patent &amp; legal archives, plus scheduled alerts when new papers appear.</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="about-footer-bar">
+          <div class="afb-brand">
+            <img class="garuda-mark footer-mark" src="/static/assets/garuda-logo.png?v=1" alt="" />
+            <span><strong>GARUDA</strong> &mdash; Team Vaasukii &middot; Aditya Sharma &middot; Sunil Kumawat &middot; Ishita Agarwal &middot; Ashvin Prajapat</span>
+          </div>
+          <div class="afb-note">GENISYS &rsquo;27 (PS05) &middot; Demo website &middot; Zero fabricated citations</div>
+        </footer>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 2: RESEARCH WORKSPACE (PANELS 2, 3, 4) ==================== -->
+  <section id="view-research" class="view-section hidden">
+    <div class="container ws-container">
+
+      <!-- Top compact workspace search bar (visible in idle/results/report states) -->
+      <div class="ws-bar" id="wsTopBar">
+        <button type="button" class="back-link" id="wsBackHomeBtn">&larr; Back to Home</button>
+        <form class="ws-search-form" id="wsSearchForm">
+          <svg class="s-ico sm" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="wsQueryInput" placeholder="Ask another research question..." minlength="2" maxlength="600" required />
+          <select id="wsMaxSources" class="ws-select" title="Source depth">
+            <option value="5">5 sources</option>
+            <option value="8" selected>8 sources</option>
+            <option value="10">10 sources</option>
+          </select>
+          <label class="opt-toggle compact" title="Use configured free LLM provider">
+            <input type="checkbox" id="wsUseLlm" checked />
+            <span class="mini-switch"></span>
+            <span>AI</span>
+          </label>
+          <button type="submit" class="btn-orange-research sm" id="wsSubmitBtn">Research</button>
+        </form>
+      </div>
+
+      <!-- Error Banner -->
+      <div class="alert-box error hidden" id="errorBanner" role="alert">
+        <div>
+          <strong>Research interrupted</strong>
+          <p id="errorBannerText"></p>
+        </div>
+        <button type="button" class="btn-outline-sm" id="retryBtn">Retry</button>
+      </div>
+
+      <!-- Empty State -->
+      <div class="card empty-ws" id="wsEmptyState">
+        <h2>Start a live academic investigation</h2>
+        <p>Enter any research question above to search OpenAlex, Crossref, arXiv, PubMed, and Europe PMC with claim-level verification.</p>
+        <div class="examples-row centered">
+          <button type="button" class="example-chip" data-query="How does social media usage relate to academic performance among university students?">Social media &amp; GPA</button>
+          <button type="button" class="example-chip" data-query="Compare solid-state batteries versus lithium-ion batteries for electric vehicles">Solid-state vs Li-ion</button>
+          <button type="button" class="example-chip" data-query="Does coffee consumption reduce cardiovascular mortality risk?">Coffee &amp; heart health</button>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW A: LIVE RESEARCH PROGRESS (PANEL 2 OF IMAGE #3) -->
+      <div id="wsProgress" class="progress-view hidden">
+        <div class="prog-header-row">
+          <div>
+            <h1>Your Research is in Progress</h1>
+            <p id="progressSubtitle">Sit back while Garuda investigates your question&hellip;</p>
+          </div>
+          <div class="prog-meta">
+            <span class="live-badge"><i class="live-dot"></i> Live</span>
+            <strong id="progressPct">0%</strong>
+            <span id="progressTimer">0.0s</span>
+            <button type="button" class="btn-outline-sm" id="cancelRunBtn">Cancel</button>
+          </div>
+        </div>
+
+        <!-- 6-step connected orange stepper -->
+        <div class="card stepper-card">
+          <div class="stepper-6" id="stepper6">
+            <div class="st-node is-active" data-step="0">
+              <div class="st-circle"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+              <span>Understanding<br />Question</span>
+            </div>
+            <div class="st-node" data-step="1">
+              <div class="st-circle"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg></div>
+              <span>Planning<br />Research</span>
+            </div>
+            <div class="st-node" data-step="2">
+              <div class="st-circle"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+              <span>Searching<br />Sources</span>
+            </div>
+            <div class="st-node" data-step="3">
+              <div class="st-circle"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+              <span>Extracting<br />Evidence</span>
+            </div>
+            <div class="st-node" data-step="4">
+              <div class="st-circle"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+              <span>Verifying<br />Claims</span>
+            </div>
+            <div class="st-node" data-step="5">
+              <div class="st-circle"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 20h18M7 16v-5M12 16V8M17 16v-9"/></svg></div>
+              <span>Generating<br />Report</span>
+            </div>
+          </div>
+          <div class="prog-bar-track"><div class="prog-bar-fill" id="progressFill" style="width:2%"></div></div>
+        </div>
+
+        <div class="prog-grid">
+          <div class="card">
+            <h3 class="card-title"><i class="dot-orange"></i> Live Activity</h3>
+            <div class="activity-feed" id="liveActivityFeed" aria-live="polite"></div>
+          </div>
+          <div class="card sources-found-card">
+            <h3 class="card-title">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              Sources Found
+            </h3>
+            <div class="sf-body">
+              <div>
+                <strong class="sf-num" id="liveSourcesCount">0</strong>
+                <span class="sf-sub">records from academic databases</span>
+              </div>
+              <svg class="sf-books" viewBox="0 0 72 60" width="72" height="60" aria-hidden="true">
+                <rect x="8" y="34" width="54" height="12" rx="3" fill="#e87a24"/>
+                <rect x="14" y="21" width="46" height="11" rx="3" fill="#f5a24f"/>
+                <rect x="10" y="9" width="50" height="10" rx="3" fill="#4f3e31"/>
+                <rect x="14" y="37" width="42" height="6" rx="1" fill="#fff5e8"/>
+                <rect x="20" y="24" width="34" height="5" rx="1" fill="#fff5e8"/>
+                <rect x="16" y="12" width="38" height="4" rx="1" fill="#fff5e8"/>
+              </svg>
+            </div>
+            <div class="live-db-pills" id="liveDbPills"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW B: COMPLETED RESEARCH WORKSPACE -->
+      <div id="wsResults" class="hidden">
+        <!-- Mode Switch Tabs (Results | Final Report | Source Comparison | Activity Log) -->
+        <div class="ws-tabs-row">
+          <div class="ws-tabs" role="tablist">
+            <button type="button" class="ws-tab active" data-wstab="results">Results &amp; Evidence <span class="tab-badge" id="tabSourcesCount">0</span></button>
+            <button type="button" class="ws-tab" data-wstab="report">Final Report</button>
+            <button type="button" class="ws-tab" data-wstab="compare">Source Comparison</button>
+            <button type="button" class="ws-tab" data-wstab="activity">Activity &amp; Coverage</button>
+          </div>
+          <div class="ws-tab-meta" id="resultsMetaBadges"></div>
+        </div>
+
+        <!-- TAB 1: RESULTS & VERIFY EVIDENCE (3-COLUMN PANEL 3 OF IMAGE #3) -->
+        <div class="ws-panel active" id="panel-results">
+          <div class="results-3col">
+            <!-- Left filter column -->
+            <aside class="card r-filters">
+              <h3>Sources</h3>
+              <div class="cat-list" id="catFilterList">
+                <button type="button" class="cat-row active" data-cat="all"><span>All Sources</span><em id="cntAll">(0)</em></button>
+                <button type="button" class="cat-row" data-cat="A"><span>Journals</span><em id="cntA">(0)</em></button>
+                <button type="button" class="cat-row" data-cat="B"><span>Preprints</span><em id="cntB">(0)</em></button>
+                <button type="button" class="cat-row" data-cat="C"><span>Reports</span><em id="cntC">(0)</em></button>
+                <button type="button" class="cat-row" data-cat="other"><span>Repositories / Web</span><em id="cntOther">(0)</em></button>
+              </div>
+
+              <label class="filter-label" for="yearFilter">Filter by Year</label>
+              <select id="yearFilter" class="filter-select"><option value="all">All Years</option></select>
+
+              <label class="filter-label" for="providerFilter">Filter by Database</label>
+              <select id="providerFilter" class="filter-select"><option value="all">All Databases</option></select>
+
+              <label class="filter-label" for="accessFilter">Content Access</label>
+              <select id="accessFilter" class="filter-select">
+                <option value="all">All Access Levels</option>
+                <option value="full_text">Full Text Only</option>
+                <option value="abstract_only">Abstract Only</option>
+              </select>
+
+              <button type="button" class="btn-orange-research sm full-w" id="goReportBtn" style="margin-top:14px;">View Final Report &rarr;</button>
+            </aside>
+
+            <!-- Center results list -->
+            <div class="r-center">
+              <div class="r-center-head">
+                <h2>Research Results</h2>
+                <input type="search" id="sourceSearchInput" class="r-search" placeholder="Search title, author, journal, DOI, abstract…" />
+              </div>
+              <div class="coverage-inline" id="inlineCoverageStrip"></div>
+              <div id="resultsPaperList" class="r-paper-stack"></div>
+              <div id="rejectedSourcesWrap" class="drawer-wrap hidden"></div>
+              <div id="failedSourcesWrap" class="drawer-wrap hidden"></div>
+            </div>
+
+            <!-- Right Evidence Check panel -->
+            <aside class="card r-evidence" id="evidenceCheckPane">
+              <div class="ev-head">
+                <h3>
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                  Evidence Check
+                </h3>
+                <select id="claimLabelFilter" class="ev-filter" aria-label="Filter claims by verification label">
+                  <option value="all">All Labels</option>
+                  <option value="Supported">Supported</option>
+                  <option value="Partially Supported">Partially Supported</option>
+                  <option value="Conflicting">Conflicting</option>
+                  <option value="Unsupported">Unsupported</option>
+                  <option value="Insufficient Evidence">Insufficient Evidence</option>
+                </select>
+              </div>
+              <div id="evidenceDetailBody"></div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- TAB 2: FINAL RESEARCH REPORT (PANEL 4 OF IMAGE #3) -->
+        <div class="ws-panel" id="panel-report">
+          <div class="report-grid">
+            <!-- Left Table of Contents -->
+            <aside class="card report-toc">
+              <h3>Table of Contents</h3>
+              <button type="button" class="toc-link active" data-toc="sec-exec">Executive Summary</button>
+              <button type="button" class="toc-link" data-toc="sec-findings">Key Findings</button>
+              <button type="button" class="toc-link" data-toc="sec-analysis">Evidence Analysis</button>
+              <button type="button" class="toc-link" data-toc="sec-gaps">Research Gaps</button>
+              <button type="button" class="toc-link" data-toc="sec-matrix">Study Matrix</button>
+              <button type="button" class="toc-link" data-toc="sec-conflicts">Contradictions</button>
+              <button type="button" class="toc-link" data-toc="sec-refs">References</button>
+              <button type="button" class="toc-link" data-toc="sec-limits">Limitations</button>
+            </aside>
+
+            <!-- Document -->
+            <article class="card report-doc">
+              <div class="report-header">
+                <div class="rh-left">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f47a20" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+                  <h1>Final Research Report</h1>
+                </div>
+                <div class="rh-actions">
+                  <button type="button" class="btn-orange-research sm" id="exportPdfBtn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>Download PDF</span>
+                  </button>
+                  <button type="button" class="btn-outline-sm" id="copyAllCitationsBtn">Copy Citation</button>
+                  <button type="button" class="btn-outline-sm" id="copyReportBtn">Copy .md</button>
+                  <button type="button" class="btn-outline-sm" id="downloadReportBtn">Download .md</button>
+                  <button type="button" class="btn-outline-sm" id="saveReportBtn">Save Report</button>
+                </div>
+              </div>
+
+              <div class="report-q-line" id="reportQuestionLine"></div>
+              <div class="report-top-split">
+                <div class="report-exec-box">
+                  <div class="report-note-bar" id="reportModeNote"></div>
+                  <div id="sec-exec" class="markdown-body"></div>
+                </div>
+                <!-- Real Evidence Breakdown Bar Chart (no fake trends!) -->
+                <div class="chart-card" id="evidenceChartBox">
+                  <div class="chart-title">Evidence Breakdown</div>
+                  <div id="evidenceBarChart"></div>
+                </div>
+              </div>
+
+              <div id="sec-gaps-callout" class="gaps-callout hidden"></div>
+              <div class="markdown-body" id="reportBody"></div>
+              <div id="sec-limits" class="limits-section">
+                <h2>Limitations &amp; Transparency Notes</h2>
+                <ul id="reportLimitsList"></ul>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- TAB 3: SOURCE COMPARISON -->
+        <div class="ws-panel" id="panel-compare">
+          <div class="card">
+            <h2 style="margin:0 0 4px;">Source Comparison Matrix</h2>
+            <p class="hint">Select papers to compare objective, population/sample, methodology, publication year, findings, and limitations extracted from actual retrieved records.</p>
+            <div class="compare-picker" id="comparePicker"></div>
+            <div class="table-scroll" id="compareTableWrap"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: ACTIVITY & SOURCE COVERAGE -->
+        <div class="ws-panel" id="panel-activity">
+          <div class="card" id="coverageSummaryCard" style="margin-bottom:16px;"></div>
+          <div class="activity-2col">
+            <div class="card" id="timelineSummaryCard"></div>
+            <div class="card" id="telemetrySummaryCard"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: HISTORY ==================== -->
+  <section id="view-history" class="view-section page-pad hidden">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <span class="kicker">Local Archive</span>
+          <h1>Research History</h1>
+          <p>Real investigations executed in this browser (stored locally on your device — never fabricated).</p>
+        </div>
+        <button type="button" class="btn-outline-sm" id="clearHistoryBtn">Clear History</button>
+      </div>
+      <div id="historyGrid" class="archive-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 4: SAVED REPORTS ==================== -->
+  <section id="view-saved" class="view-section page-pad hidden">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <span class="kicker">Bookmarked Briefs</span>
+          <h1>Saved Reports</h1>
+          <p>Click <strong>Save Report</strong> on any completed report to bookmark it here for review or PDF export.</p>
+        </div>
+      </div>
+      <div id="savedGrid" class="archive-grid"></div>
+    </div>
+  </section>
+
+  <!-- Status Modal -->
+  <div class="modal-backdrop hidden" id="statusModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="kicker">Transparency Panel</span>
+          <h3 id="modalTitle">Engine, LLM &amp; Database Status</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">&times;</button>
+      </div>
+      <div id="statusModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status"></div>
+  <script src="/static/app.js?v=11"></script>
+</body>
+</html>
