@@ -10,7 +10,7 @@ const SAVED_KEY = "garuda_saved_v1";
 const THEME_KEY = "garuda_theme_v1";
 
 // Same-origin on localhost/Render; direct Render URL when deployed on Vercel.
-const DEFAULT_RENDER_API = "https://garuda-gj5o.onrender.com";
+const DEFAULT_RENDER_API = "https://garuda-vaasukii.onrender.com";
 const API_BASE = (() => {
   if (window.GARUDA_API_BASE) return String(window.GARUDA_API_BASE).replace(/\/+$/, "");
   const host = window.location.hostname;
