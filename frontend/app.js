@@ -147,6 +147,8 @@ function applyTheme(theme) {
   document.body.classList.toggle("theme-light", !dark);
   $("themeIconSun")?.classList.toggle("hidden", dark);
   $("themeIconMoon")?.classList.toggle("hidden", !dark);
+  const metaTheme = $("themeColorMeta");
+  if (metaTheme) metaTheme.setAttribute("content", dark ? "#120f0d" : "#fff8f0");
   try { localStorage.setItem(THEME_KEY, dark ? "dark" : "light"); } catch { /* ignore */ }
 }
 
@@ -266,7 +268,7 @@ function switchView(view) {
   ["home", "research", "history", "saved"].forEach((v) => {
     $(`view-${v}`)?.classList.toggle("hidden", v !== view);
   });
-  document.querySelectorAll(".nav-pill[data-view]").forEach((btn) => {
+  document.querySelectorAll(".nav-pill[data-view], .mbn-item[data-view]").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.view === view);
   });
   $("mobileMenu")?.classList.add("hidden");
@@ -608,7 +610,7 @@ function renderMarkdownSafe(md, citationsById) {
     const bodyRows = tableRows.filter((r, i) => !(i === 1 && isSep(r)));
     const head = bodyRows[0] || [];
     const rest = bodyRows.slice(1);
-    out.push(`<div class="table-scroll" style="margin:12px 0;"><table class="telemetry-table">${head.length ? `<thead><tr>${head.map((c) => `<th>${c.trim()}</th>`).join("")}</tr></thead>` : ""}${rest.length ? `<tbody>${rest.map((r) => `<tr>${r.map((c) => `<td>${c.trim()}</td>`).join("")}</tr>`).join("")}</tbody>` : ""}</table></div>`);
+    out.push(`<p class="mobile-swipe-hint">&larr; Swipe table to see all columns &rarr;</p><div class="table-scroll" style="margin:6px 0 12px;"><table class="telemetry-table">${head.length ? `<thead><tr>${head.map((c) => `<th>${c.trim()}</th>`).join("")}</tr></thead>` : ""}${rest.length ? `<tbody>${rest.map((r) => `<tr>${r.map((c) => `<td>${c.trim()}</td>`).join("")}</tr>`).join("")}</tbody>` : ""}</table></div>`);
     tableRows = [];
   };
 
@@ -792,6 +794,7 @@ function renderPaperList() {
       <div class="rp-foot">
         <span style="font-size:0.74rem;color:var(--text-muted);">${s.doi ? `DOI: <a href="${safeHref(`https://doi.org/${s.doi}`)}" target="_blank" rel="noopener noreferrer">${esc(s.doi)}</a>` : esc(s.domain || "")}</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn-tiny mobile-jump-ev" data-jump-ev="${esc(s.source_id)}">Check Evidence &darr;</button>
           <button type="button" class="btn-tiny" data-copy-cite="${esc(citeStr)}">Copy Citation</button>
           <a class="btn-tiny" href="${safeHref(preferredSourceUrl(s))}" target="_blank" rel="noopener noreferrer">View Source &rarr;</a>
         </div>
@@ -810,6 +813,16 @@ function renderPaperList() {
   });
   container.querySelectorAll("[data-copy-cite]").forEach((btn) => {
     btn.addEventListener("click", (e) => { e.stopPropagation(); copyText(btn.dataset.copyCite, "Citation copied!"); });
+  });
+  container.querySelectorAll("[data-jump-ev]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      state.selectedSourceId = btn.dataset.jumpEv;
+      state.selectedClaimId = null;
+      renderPaperList();
+      renderEvidenceCheckPanel();
+      $("evidenceCheckPane")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   });
 
   const rejected = state.lastResult?.relevance_analysis?.rejected_sources || [];
@@ -1023,7 +1036,7 @@ function renderSourceComparison(sources, claims) {
   });
   const head = `<tr><th>Dimension</th>${cols.map((c) => `<th><a href="${safeHref(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.sid)}: ${esc(truncateWord(c.title || "", 48))}</a></th>`).join("")}</tr>`;
   const row = (lbl, key) => `<tr><td class="dim-col">${lbl}</td>${cols.map((c) => `<td>${esc(c[key])}</td>`).join("")}</tr>`;
-  wrap.innerHTML = `<table class="compare-table"><thead>${head}</thead><tbody>${row("Publication Year", "year")}${row("Research Objective", "objective")}${row("Population / Sample", "sample")}${row("Methodology", "method")}${row("Key Findings", "finding")}${row("Limitations", "limits")}</tbody></table>`;
+  wrap.innerHTML = `<p class="mobile-swipe-hint">&larr; Swipe table to compare all papers &rarr;</p><table class="compare-table"><thead>${head}</thead><tbody>${row("Publication Year", "year")}${row("Research Objective", "objective")}${row("Population / Sample", "sample")}${row("Methodology", "method")}${row("Key Findings", "finding")}${row("Limitations", "limits")}</tbody></table>`;
 }
 
 function renderActivityAndCoverage(data) {
@@ -1090,6 +1103,16 @@ function wireEvents() {
 
   document.querySelectorAll(".ws-tab[data-wstab]").forEach((b) => b.addEventListener("click", () => activateWsTab(b.dataset.wstab)));
   $("goReportBtn").addEventListener("click", () => activateWsTab("report"));
+
+  // Mobile collapsible filter drawer toggle
+  $("mobileFilterToggle")?.addEventListener("click", () => {
+    const card = $("resultsFiltersCard");
+    if (!card) return;
+    const isOpen = card.classList.toggle("is-open");
+    $("mobileFilterToggle").setAttribute("aria-expanded", isOpen ? "true" : "false");
+    const lbl = $("mobileFilterLabel");
+    if (lbl) lbl.textContent = isOpen ? "Hide" : "Filters";
+  });
 
   // Left Source Explorer filters
   document.querySelectorAll("#catFilterList .cat-row").forEach((btn) => {
