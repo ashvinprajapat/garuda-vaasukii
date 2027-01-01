@@ -2,14 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff8f0" id="themeColorMeta" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="GARUDA" />
   <title>GARUDA — From Information Discovery to Verified Intelligence</title>
   <meta name="description" content="GARUDA is an agentic AI research and verification system across OpenAlex, Crossref, arXiv, PubMed, and Europe PMC." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="/static/assets/garuda-logo.png?v=1" />
-  <link rel="stylesheet" href="/static/styles.css?v=10" />
+  <link rel="apple-touch-icon" href="/static/assets/garuda-logo.png?v=1" />
+  <link rel="manifest" href="/static/manifest.webmanifest?v=1" />
+  <link rel="stylesheet" href="/static/styles.css?v=11" />
 </head>
 <body class="theme-light">
   <!-- ==================== PRESERVED FULL-SCREEN INTRO VIDEO ==================== -->
@@ -199,7 +206,6 @@
             <img
               src="/static/assets/garuda-about-workflow.jpg?v=1"
               alt="Academic papers inspected through a magnifying lens into a verified evidence shield with soaring wing"
-              loading="lazy"
             />
           </figure>
         </div>
@@ -545,31 +551,39 @@
         <!-- TAB 1: RESULTS & VERIFY EVIDENCE (3-COLUMN PANEL 3 OF IMAGE #3) -->
         <div class="ws-panel active" id="panel-results">
           <div class="results-3col">
-            <!-- Left filter column -->
-            <aside class="card r-filters">
-              <h3>Sources</h3>
-              <div class="cat-list" id="catFilterList">
-                <button type="button" class="cat-row active" data-cat="all"><span>All Sources</span><em id="cntAll">(0)</em></button>
-                <button type="button" class="cat-row" data-cat="A"><span>Journals</span><em id="cntA">(0)</em></button>
-                <button type="button" class="cat-row" data-cat="B"><span>Preprints</span><em id="cntB">(0)</em></button>
-                <button type="button" class="cat-row" data-cat="C"><span>Reports</span><em id="cntC">(0)</em></button>
-                <button type="button" class="cat-row" data-cat="other"><span>Repositories / Web</span><em id="cntOther">(0)</em></button>
+            <!-- Left filter column (collapsible on mobile so results appear first) -->
+            <aside class="card r-filters" id="resultsFiltersCard">
+              <div class="filters-head">
+                <h3>Sources</h3>
+                <button type="button" class="btn-tiny mobile-filter-btn" id="mobileFilterToggle" aria-expanded="false" aria-controls="filtersBody">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+                  <span id="mobileFilterLabel">Filters</span>
+                </button>
               </div>
+              <div class="filters-body" id="filtersBody">
+                <div class="cat-list" id="catFilterList">
+                  <button type="button" class="cat-row active" data-cat="all"><span>All Sources</span><em id="cntAll">(0)</em></button>
+                  <button type="button" class="cat-row" data-cat="A"><span>Journals</span><em id="cntA">(0)</em></button>
+                  <button type="button" class="cat-row" data-cat="B"><span>Preprints</span><em id="cntB">(0)</em></button>
+                  <button type="button" class="cat-row" data-cat="C"><span>Reports</span><em id="cntC">(0)</em></button>
+                  <button type="button" class="cat-row" data-cat="other"><span>Repositories / Web</span><em id="cntOther">(0)</em></button>
+                </div>
 
-              <label class="filter-label" for="yearFilter">Filter by Year</label>
-              <select id="yearFilter" class="filter-select"><option value="all">All Years</option></select>
+                <label class="filter-label" for="yearFilter">Filter by Year</label>
+                <select id="yearFilter" class="filter-select"><option value="all">All Years</option></select>
 
-              <label class="filter-label" for="providerFilter">Filter by Database</label>
-              <select id="providerFilter" class="filter-select"><option value="all">All Databases</option></select>
+                <label class="filter-label" for="providerFilter">Filter by Database</label>
+                <select id="providerFilter" class="filter-select"><option value="all">All Databases</option></select>
 
-              <label class="filter-label" for="accessFilter">Content Access</label>
-              <select id="accessFilter" class="filter-select">
-                <option value="all">All Access Levels</option>
-                <option value="full_text">Full Text Only</option>
-                <option value="abstract_only">Abstract Only</option>
-              </select>
+                <label class="filter-label" for="accessFilter">Content Access</label>
+                <select id="accessFilter" class="filter-select">
+                  <option value="all">All Access Levels</option>
+                  <option value="full_text">Full Text Only</option>
+                  <option value="abstract_only">Abstract Only</option>
+                </select>
 
-              <button type="button" class="btn-orange-research sm full-w" id="goReportBtn" style="margin-top:14px;">View Final Report &rarr;</button>
+                <button type="button" class="btn-orange-research sm full-w" id="goReportBtn" style="margin-top:14px;">View Final Report &rarr;</button>
+              </div>
             </aside>
 
             <!-- Center results list -->
@@ -728,7 +742,27 @@
     </div>
   </div>
 
+  <!-- Mobile Bottom Tab Bar (App-like one-thumb navigation on phones <= 768px) -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile navigation">
+    <button type="button" class="mbn-item active" data-view="home">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="mbn-item" data-view="research">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <span>Research</span>
+    </button>
+    <button type="button" class="mbn-item" data-view="history">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span>History</span>
+    </button>
+    <button type="button" class="mbn-item" data-view="saved">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>
+      <span>Saved</span>
+    </button>
+  </nav>
+
   <div class="toast hidden" id="toast" role="status"></div>
-  <script src="/static/app.js?v=12"></script>
+  <script src="/static/app.js?v=13"></script>
 </body>
 </html>
